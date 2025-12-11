@@ -1,0 +1,93 @@
+/* --- HERO SECTION --- */
+.hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-surface);
+    padding: var(--space-xl) 0;
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--color-secondary);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xl);
+    opacity: 0.9;
+}
+
+.hero .btn {
+    font-size: 1.1rem;
+    padding: var(--space-md) var(--space-xl);
+    background-color: var(--color-secondary);
+    color: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.hero .btn:hover {
+    background-color: #3fe9c8; /* slightly lighter secondary color */
+}
+
+/* --- NOTES SECTION --- */
+.notes-section {
+    padding: var(--space-xl) 0;
+}
+
+.notes-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: var(--space-lg);
+    color: var(--color-primary-dark);
+}
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+.note-card {
+    background-color: var(--color-surface);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 5px solid var(--color-primary);
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.note-card h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+    font-size: 1.25rem;
+}
+
+.note-card p {
+    color: var(--color-text-light);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .notes-container {
+        grid-template-columns: 1fr;
+    }
+}

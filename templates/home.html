@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Home | Notes Management{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to <span>MyNotes System</span></h1>
+    <p>Organize your thoughts, ideas, and tasks — all in one place.</p>
+    <a href="{{ url_for('login') }}" class="btn btn-primary hero-btn">Get Started</a>
+  </div>
+</section>
+
+<section class="notes-section" aria-labelledby="sample-notes-heading">
+  <h2 id="sample-notes-heading">What can you track?</h2>
+  <div class="notes-container">
+    <article class="note-card">
+      <h3>Work Notes</h3>
+      <p>Reviewed project tasks, set deadlines, and delegated tasks for this sprint cycle.</p>
+    </article>
+    <article class="note-card">
+      <h3>Personal Notes</h3>
+      <p>Plan the weekly schedule, organize study materials for exams, and make a grocery list.</p>
+    </article>
+    <article class="note-card">
+      <h3>Project Ideas</h3>
+      <p>Research and document new features for AI-powered note tools and user authentication flow.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

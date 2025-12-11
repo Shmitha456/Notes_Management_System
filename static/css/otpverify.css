@@ -1,0 +1,31 @@
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.form-box {
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 20px;
+  width: 380px;
+  text-align: center;
+  color: #2c3e50;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #16a085;
+}

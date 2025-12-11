@@ -1,0 +1,59 @@
+.edit-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: var(--space-xl) 0;
+}
+
+.edit-box {
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 600px;
+}
+
+.edit-box h2 {
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-xs);
+    text-align: center;
+}
+
+.small {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-lg);
+}
+
+#noteArea {
+    min-height: 300px;
+    resize: vertical;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: var(--space-md);
+}
+
+.count {
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-md);
+    padding-right: var(--space-md);
+}
+
+#charCount {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.btn-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+

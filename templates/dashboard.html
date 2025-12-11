@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Notes Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+
+  <header class="dashboard-header">
+    <div class="greeting">
+      <h2>Welcome, {{ username or session.get('uname') or 'User' }}</h2>
+      <p class="sub">Quickly create, edit, or delete your notes.</p>
+    </div>
+
+    <button class="btn btn-primary add-note-btn" type="button" onclick="openModal()">
+      <span aria-hidden="true">+</span> Add New Note
+    </button>
+  </header>
+
+  <div class="notes-area">
+    {% if notes %}
+      <div class="notes-grid">
+        {% for note in notes %}
+          <article class="note-card" aria-labelledby="note-title-{{ note.id }}">
+            <div class="note-body">
+              {% if note.title %}
+                <h3 id="note-title-{{ note.id }}" class="note-title">{{ note.title }}</h3>
+              {% else %}
+                <h3 id="note-title-{{ note.id }}" class="note-title no-title" aria-label="Untitled Note"></h3>
+              {% endif %}
+              <p class="note-text">{{ note.content }}</p>
+            </div>
+
+            <footer class="note-footer">
+              <a href="{{ url_for('edit_note', note_id=note.id) }}" class="action-btn edit-btn" aria-label="Edit Note ID {{ note.id }}">Edit</a>
+              <a href="{{ url_for('delete_note', note_id=note.id) }}" class="action-btn delete-btn"
+                 onclick="return confirm('Are you sure you want to delete this note?')"
+                 aria-label="Delete Note ID {{ note.id }}">Delete</a>
+            </footer>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No notes yet — add your first one!</p>
+        <button class="btn btn-primary" onclick="openModal()">+ Add Note</button>
+      </div>
+    {% endif %}
+  </div>
+
+</section>
+
+<div id="noteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" tabindex="-1">
+  <div class="modal-content">
+
+    <header class="modal-header">
+      <h3 id="modalTitle">Add New Note</h3>
+      <button class="modal-close" aria-label="Close modal" onclick="closeModal()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </header>
+
+    <div class="modal-body">
+      <form method="POST" action="{{ url_for('create_note') }}" class="note-form">
+        <div class="form-group">
+          <label for="note-content">Note Content</label>
+          <textarea id="note-content" name="content" placeholder="Write your note here..." required rows="8"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Note</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// Improved modal script for better accessibility and focus management
+const noteModal = document.getElementById('noteModal');
+const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+function trapFocus(e) {
+  const isTabPressed = (e.key === 'Tab');
+  if (!isTabPressed) return;
+
+  const focusableContent = noteModal.querySelectorAll(focusableElements);
+  const firstFocusableEl = focusableContent[0];
+  const lastFocusableEl = focusableContent[focusableContent.length - 1];
+
+  if (e.shiftKey) { // Shift + Tab
+    if (document.activeElement === firstFocusableEl) {
+      lastFocusableEl.focus();
+      e.preventDefault();
+    }
+  } else { // Tab
+    if (document.activeElement === lastFocusableEl) {
+      firstFocusableEl.focus();
+      e.preventDefault();
+    }
+  }
+}
+
+function openModal() {
+  noteModal.style.display = 'flex';
+  noteModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open'); // To prevent scrolling on body
+
+  // Set initial focus to the first interactive element inside the modal
+  const firstFocusable = noteModal.querySelector('#note-title') || noteModal.querySelector('.modal-close');
+  if (firstFocusable) firstFocusable.focus();
+
+  noteModal.addEventListener('keydown', trapFocus);
+}
+
+function closeModal() {
+  noteModal.style.display = 'none';
+  noteModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  noteModal.removeEventListener('keydown', trapFocus);
+  document.querySelector('.add-note-btn').focus(); // Return focus to the trigger button
+}
+
+/* Close modal when clicking outside the panel or pressing Escape */
+window.addEventListener('click', function(e) {
+  if (e.target === noteModal) closeModal();
+});
+
+window.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && noteModal.getAttribute('aria-hidden') === 'false') closeModal();
+});
+</script>
+
+{% endblock %}

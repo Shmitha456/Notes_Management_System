@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Note | Notes Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editnote.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="edit-center">
+
+    <div class="edit-box" role="form" aria-labelledby="edit-heading">
+
+        <h2 id="edit-heading">Edit Note</h2>
+        <p class="small">Update your note and save changes.</p>
+
+        <!-- FIXED: Correct endpoint name -->
+        <form action="{{ url_for('edit_note', note_id=note.id) }}" method="POST">
+            <div class="form-group">
+                <label for="noteArea" class="sr-only">Note Content</label>
+                <textarea name="content" id="noteArea" maxlength="3000" required rows="15" aria-label="Note Content">{{ note.content }}</textarea>
+            </div>
+
+            <div class="count" role="status" aria-live="polite">
+                Characters: <span id="charCount">0</span> / 3000
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="btn btn-primary save">Save Changes</button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary cancel">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+const area = document.getElementById("noteArea");
+const counter = document.getElementById("charCount");
+
+function updateCharCount() {
+    counter.textContent = area.value.length;
+}
+
+area.addEventListener("input", updateCharCount);
+updateCharCount(); // Initialize count on page load
+</script>
+
+{% endblock %}

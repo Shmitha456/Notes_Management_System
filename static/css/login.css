@@ -1,0 +1,77 @@
+/* --- SHARED FORM STYLES (Applies to login, register, forgotpassword, otpverify) --- */
+
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Centering the form vertically */
+    padding: var(--space-xl) 0;
+}
+
+.form-box {
+    background-color: var(--color-surface);
+    padding: var(--space-xl);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.form-box h2 {
+    font-size: 1.75rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.form-subtext {
+    color: var(--color-text-light);
+    margin-bottom: var(--space-lg);
+}
+
+/* Specific button for form action */
+.form-box .btn-primary {
+    width: 100%;
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    font-size: 1.05rem;
+}
+
+/* Links below the form (Login/Register/Forgot links) */
+.form-links {
+    margin-top: var(--space-lg);
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.95rem;
+}
+
+.form-links a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-links a:hover {
+    text-decoration: underline;
+}
+
+.form-links span {
+    color: var(--color-border);
+}
+
+/* OTP specific input adjustment (otpverify.html) */
+#otp-input {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    max-width: 250px;
+    margin: 0 auto;
+    display: block;
+}
+
+@media (max-width: 500px) {
+    .form-box {
+        padding: var(--space-lg);
+        margin: 0 var(--space-md);
+    }
+}

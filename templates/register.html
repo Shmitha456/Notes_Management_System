@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Register | Notes Management{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+  <div class="form-box" role="form" aria-labelledby="register-heading">
+    <h2 id="register-heading">Create Account ✍️</h2>
+    <p class="form-subtext">Sign up to start organizing your notes</p>
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label for="username-input">Username</label>
+        <input type="text" id="username-input" name="uname" placeholder="Your Name" required aria-label="Username">
+      </div>
+      <div class="form-group">
+        <label for="email-input">Email</label>
+        <input type="email" id="email-input" name="email" placeholder="email@example.com" required aria-label="Email Address">
+      </div>
+      <div class="form-group">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" name="password" placeholder="••••••••" required aria-label="Password">
+      </div>
+      <div class="form-group">
+        <label for="confirm-password-input">Confirm Password</label>
+        <input type="password" id="confirm-password-input" name="cpassword" placeholder="••••••••" required aria-label="Confirm Password">
+      </div>
+      <button type="submit" class="btn btn-primary">Register</button>
+      <div class="form-links">
+        <a href="{{ url_for('login') }}">Already have an account? Login</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
